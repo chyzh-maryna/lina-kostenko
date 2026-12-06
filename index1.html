@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР №4 — Основи JavaScript: умовні конструкції та цикли</title>
+    <link rel="stylesheet" href="styles1.css">
+</head>
+<body>
+    <!-- Шапка сторінки: група, ПІБ та тема варіанту великими літерами -->
+    <header class="header">
+        <p id="header-student" class="uppercase">ГРУПА: [НЕ ВКАЗАНО] | СТУДЕНТ: [НЕ ВКАЗАНО]</p>
+        <h1 class="uppercase">ТЕМА ВАРІАНТУ №17: ОСНОВИ JAVASCRIPT: УМОВНІ КОНСТРУКЦІЇ ТА ЦИКЛИ</h1>
+    </header>
+
+    <main class="container">
+        <!-- ЕКРАН 1: Форма входу з валідацією -->
+        <section id="start-section" class="card">
+            <h2>Реєстрація учасника тестування</h2>
+            <p style="margin-bottom: 15px; color: #555;">Тест містить 12 випадкових питань: по 4 питання початкового, середнього та складного рівнів.</p>
+            <form id="start-form" novalidate>
+                <div class="form-group">
+                    <label for="student-name">ПІБ студента:</label>
+                    <input type="text" id="student-name" name="studentName" placeholder="Наприклад: Чиж Марина Олександрівна" required minlength="5">
+                    <span class="error-msg" id="name-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-group">Назва групи:</label>
+                    <input type="text" id="student-group" name="studentGroup" placeholder="Наприклад: ІПЗ-21" required minlength="2">
+                    <span class="error-msg" id="group-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Розпочати тест (12 питань)</button>
+            </form>
+
+            <!-- Попередні результати з localStorage -->
+            <div id="history-block" class="history-box hidden">
+                <h3>Попередні спроби (збережено в localStorage):</h3>
+                <ul id="history-list"></ul>
+                <button type="button" id="clear-history-btn" class="btn btn-secondary">Очистити історію</button>
+            </div>
+        </section>
+
+        <!-- ЕКРАН 2: Проходження тесту -->
+        <section id="quiz-section" class="card hidden">
+            <div class="quiz-top-bar">
+                <span id="level-badge" class="badge">Комбінований тест (3 рівні складності)</span>
+                <span id="progress-text">Всього питань: 12 (по 4 кожного рівня)</span>
+            </div>
+
+            <form id="quiz-form">
+                <!-- Сюди JS динамічно додаватиме 12 питань -->
+                <div id="questions-container"></div>
+
+                <div class="quiz-actions">
+                    <button type="submit" class="btn btn-primary">Завершити тест та перевірити</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ЕКРАН 3: Результати тесту -->
+        <section id="result-section" class="card hidden">
+            <h2>Результати тестування</h2>
+            <div id="result-summary" class="result-box"></div>
+            <div id="detailed-review"></div>
+            <button type="button" id="restart-btn" class="btn btn-primary">Пройти тест ще раз</button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Лабораторна робота №4 • Робота з JavaScript, DOM, подіями та об'єктами • 2026</p>
+    </footer>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

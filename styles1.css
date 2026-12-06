@@ -1,0 +1,354 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #2c3e50;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+/* Шапка */
+.header {
+    background-color: #2b7a78;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 15px;
+    border-bottom: 4px solid #17252a;
+}
+
+.header p {
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: #def2f1;
+    font-weight: bold;
+}
+
+.header h1 {
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+/* Основний контейнер */
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 0 15px;
+    flex: 1;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Форми та валідація */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea,
+.code-input {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background-color: #f8f9fa;
+}
+
+input.invalid {
+    border-color: #e74c3c;
+    background-color: #fdf2f2;
+}
+
+.error-msg {
+    color: #e74c3c;
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+    min-height: 18px;
+}
+
+/* Кнопки */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #2b7a78;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #205c5a;
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+    color: #ffffff;
+    font-size: 13px;
+    padding: 6px 12px;
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
+
+/* Картка окремого питання */
+.quiz-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ecf0f1;
+    font-weight: bold;
+}
+
+.badge {
+    background-color: #def2f1;
+    color: #17252a;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.question-item {
+    border: 1px solid #e0e6ed;
+    border-left: 5px solid #2b7a78;
+    border-radius: 6px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background-color: #fcfdfd;
+}
+
+.question-title {
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.question-type-tag {
+    display: inline-block;
+    font-size: 12px;
+    background: #eef2f3;
+    color: #555;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.code-snippet {
+    background-color: #272822;
+    color: #f8f8f2;
+    padding: 12px;
+    border-radius: 5px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border: 1px solid #ecf0f1;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #ffffff;
+}
+
+.option-label:hover {
+    background-color: #f0f9f8;
+}
+
+/* Динамічна підказка перевірки коду */
+.live-feedback {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.live-ok {
+    color: #27ae60;
+}
+
+.live-warn {
+    color: #d35400;
+}
+
+/* Drag & Drop стилі */
+.dnd-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dnd-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    background-color: #eef5f5;
+    border: 1px dashed #2b7a78;
+    border-radius: 5px;
+    min-height: 46px;
+}
+
+.drag-item {
+    background-color: #2b7a78;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: grab;
+    font-size: 14px;
+    user-select: none;
+}
+
+.drag-item:active {
+    cursor: grabbing;
+}
+
+.dnd-targets {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dnd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #ffffff;
+    padding: 8px;
+    border: 1px solid #dcdde1;
+    border-radius: 5px;
+}
+
+.drop-zone {
+    min-width: 180px;
+    min-height: 36px;
+    border: 2px dashed #95a5a6;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    background-color: #fafafa;
+}
+
+.drop-zone.drag-over {
+    border-color: #2b7a78;
+    background-color: #def2f1;
+}
+
+/* Результати та історія */
+.result-box {
+    background-color: #def2f1;
+    border-left: 5px solid #2b7a78;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 17px;
+}
+
+.review-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    border-left: 4px solid #ccc;
+    background: #f9f9f9;
+}
+
+.review-item.correct {
+    border-left-color: #27ae60;
+    background: #eafaf1;
+}
+
+.review-item.wrong {
+    border-left-color: #e74c3c;
+    background: #fdedec;
+}
+
+.history-box {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #ecf0f1;
+}
+
+.history-box ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.history-box li {
+    padding: 6px 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+/* Підвал */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #17252a;
+    color: #def2f1;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+@media (max-width: 600px) {
+    .dnd-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .drop-zone {
+        width: 100%;
+    }
+}
